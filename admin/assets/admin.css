@@ -1,0 +1,327 @@
+/**
+ * Buy Now Rocket — admin settings screen styles.
+ *
+ * Loaded only on the plugin's own settings page. Brand palette:
+ * green #80e040, near-black #0a0f1a, light UI grey #e6e9ef.
+ *
+ * @package Buy_Now_Rocket
+ * @since   1.0.0
+ */
+
+.bnrkt-wrap {
+	max-width: 980px;
+}
+
+/* ---- Header band ---------------------------------------------------- */
+.bnrkt-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	margin: 16px 0 24px;
+	padding: 20px 24px;
+	background: #0a0f1a;
+	border-radius: 12px;
+}
+
+.bnrkt-header__brand {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+}
+
+.bnrkt-header__mark {
+	width: 40px;
+	height: 40px;
+	border-radius: 10px;
+	background: linear-gradient( 135deg, #80e040, #6dd232 );
+	box-shadow: 0 4px 12px rgba( 128, 224, 64, 0.35 );
+}
+
+.bnrkt-header__title {
+	margin: 0;
+	padding: 0;
+	color: #fff;
+	font-size: 20px;
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+.bnrkt-header__subtitle {
+	margin: 2px 0 0;
+	color: #80e040;
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+}
+
+.bnrkt-header__version {
+	padding: 6px 12px;
+	background: rgba( 255, 255, 255, 0.08 );
+	border-radius: 999px;
+	color: #e6e9ef;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+/* ---- Layout --------------------------------------------------------- */
+.bnrkt-layout {
+	display: grid;
+	grid-template-columns: minmax( 0, 1fr ) 300px;
+	gap: 20px;
+	align-items: start;
+}
+
+@media ( max-width: 960px ) {
+	.bnrkt-layout {
+		grid-template-columns: 1fr;
+	}
+}
+
+.bnrkt-card {
+	padding: 4px 24px;
+	background: #fff;
+	border: 1px solid #e2e6ec;
+	border-radius: 12px;
+	box-shadow: 0 1px 2px rgba( 10, 15, 26, 0.04 );
+}
+
+/* ---- Fields --------------------------------------------------------- */
+.bnrkt-field {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 24px;
+	padding: 20px 0;
+	border-bottom: 1px solid #eef1f5;
+}
+
+.bnrkt-field__text {
+	max-width: 58%;
+}
+
+.bnrkt-field__label {
+	display: block;
+	color: #0a0f1a;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.bnrkt-field__desc {
+	margin: 4px 0 0;
+	color: #6b7280;
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.bnrkt-field input[type="text"] {
+	border-radius: 6px;
+}
+
+/* ---- Toggle switch -------------------------------------------------- */
+.bnrkt-switch {
+	position: relative;
+	display: inline-block;
+	flex: 0 0 auto;
+	width: 46px;
+	height: 26px;
+}
+
+.bnrkt-switch input {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	opacity: 0;
+	cursor: pointer;
+}
+
+.bnrkt-switch__track {
+	position: absolute;
+	inset: 0;
+	background: #c4ccd6;
+	border-radius: 999px;
+	transition: background 0.18s ease;
+}
+
+.bnrkt-switch__track::before {
+	content: "";
+	position: absolute;
+	top: 3px;
+	left: 3px;
+	width: 20px;
+	height: 20px;
+	background: #fff;
+	border-radius: 50%;
+	box-shadow: 0 1px 3px rgba( 10, 15, 26, 0.3 );
+	transition: transform 0.18s ease;
+}
+
+.bnrkt-switch input:checked + .bnrkt-switch__track {
+	background: #80e040;
+}
+
+.bnrkt-switch input:checked + .bnrkt-switch__track::before {
+	transform: translateX( 20px );
+}
+
+.bnrkt-switch input:focus-visible + .bnrkt-switch__track {
+	outline: 2px solid #0a0f1a;
+	outline-offset: 2px;
+}
+
+/* ---- Segmented control ---------------------------------------------- */
+.bnrkt-segmented {
+	display: inline-flex;
+	background: #f3f5f8;
+	border: 1px solid #d5dbe3;
+	border-radius: 8px;
+	overflow: hidden;
+}
+
+.bnrkt-segmented__option input {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	opacity: 0;
+}
+
+.bnrkt-segmented__option span {
+	display: block;
+	padding: 0.5em 1em;
+	color: #32373c;
+	font-size: 13px;
+	font-weight: 500;
+	cursor: pointer;
+	transition: background 0.15s ease, color 0.15s ease;
+}
+
+.bnrkt-segmented__option input:checked + span {
+	background: #0a0f1a;
+	color: #fff;
+}
+
+.bnrkt-segmented__option input:focus-visible + span {
+	outline: 2px solid #80e040;
+	outline-offset: -2px;
+}
+
+/* ---- Actions / save button ------------------------------------------ */
+.bnrkt-actions {
+	padding: 20px 0;
+}
+
+.bnrkt-actions .button-primary.bnrkt-button-primary {
+	height: auto;
+	padding: 7px 22px;
+	background: #0a0f1a;
+	border-color: #0a0f1a;
+	border-radius: 8px;
+	color: #fff;
+	font-weight: 600;
+	text-shadow: none;
+	box-shadow: none;
+	transition: background 0.15s ease, color 0.15s ease;
+}
+
+.bnrkt-actions .button-primary.bnrkt-button-primary:hover,
+.bnrkt-actions .button-primary.bnrkt-button-primary:focus {
+	background: #80e040;
+	border-color: #80e040;
+	color: #0a0f1a;
+}
+
+/* ---- Pro promo ------------------------------------------------------ */
+.bnrkt-promo {
+	padding: 22px;
+	background: linear-gradient( 180deg, #0a0f1a, #11192b );
+	border: 0;
+}
+
+.bnrkt-promo__title {
+	margin: 0 0 4px;
+	color: #fff;
+	font-size: 16px;
+	font-weight: 700;
+}
+
+.bnrkt-promo__lead {
+	margin: 0 0 14px;
+	color: #aab3c0;
+	font-size: 13px;
+}
+
+.bnrkt-promo__list {
+	margin: 0 0 18px;
+	padding: 0;
+	list-style: none;
+}
+
+.bnrkt-promo__list li {
+	position: relative;
+	margin: 9px 0;
+	padding-left: 26px;
+	color: #e6e9ef;
+	font-size: 13px;
+	line-height: 1.4;
+}
+
+.bnrkt-promo__list li::before {
+	content: "\2713";
+	position: absolute;
+	left: 0;
+	top: 1px;
+	width: 16px;
+	height: 16px;
+	background: #80e040;
+	border-radius: 50%;
+	color: #0a0f1a;
+	font-size: 10px;
+	font-weight: 700;
+	line-height: 16px;
+	text-align: center;
+}
+
+.bnrkt-promo__cta {
+	display: inline-block;
+	padding: 9px 18px;
+	background: #80e040;
+	border-radius: 8px;
+	color: #0a0f1a;
+	font-weight: 700;
+	text-decoration: none;
+	transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.bnrkt-promo__cta:hover,
+.bnrkt-promo__cta:focus {
+	background: #6dd232;
+	color: #0a0f1a;
+	transform: translateY( -1px );
+}
+
+/* Colour pickers (Custom colours style). */
+.bnrkt-colors {
+	display: flex;
+	gap: 16px;
+	align-items: center;
+}
+
+.bnrkt-colors__item {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 13px;
+	color: #50575e;
+}
+
+.bnrkt-colors__item input[type="color"] {
+	width: 44px;
+	height: 30px;
+	padding: 2px;
+	border: 1px solid #c3c4c7;
+	border-radius: 6px;
+	background: #fff;
+	cursor: pointer;
+}
