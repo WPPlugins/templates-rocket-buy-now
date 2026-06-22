@@ -1,5 +1,5 @@
 /**
- * Buy Now Rocket — settings screen behaviour.
+ * Templates Rocket Buy Now — settings screen behaviour.
  * Shows the colour pickers only when "Custom colours" is selected.
  *
  * @package Buy_Now_Rocket

@@ -3,8 +3,9 @@
  * Admin: settings screen under the WooCommerce menu.
  *
  * Uses the WordPress Settings API for storage (so options.php handles the nonce,
- * capability check and the registered sanitiser) while rendering a custom,
- * on-brand layout for a premium feel.
+ * capability check and the registered sanitiser) and renders with the native
+ * WordPress admin markup (.wrap / form-table / core controls) so the screen
+ * inherits WordPress's own styling and stays consistent as it evolves.
  *
  * @package Buy_Now_Rocket
  * @since   1.0.0
@@ -185,166 +186,152 @@ class BNRKT_Admin {
 		$text_color   = BNRKT_Settings::get_text_color();
 		$empty_cart   = BNRKT_Settings::should_empty_cart();
 		$hide_add     = BNRKT_Settings::should_hide_add_to_cart();
+		$option       = BNRKT_OPTION_KEY;
 		?>
-		<div class="wrap bnrkt-wrap">
+		<div class="wrap">
+			<h1><?php esc_html_e( 'Templates Rocket Buy Now', 'templates-rocket-buy-now' ); ?></h1>
 
-			<div class="bnrkt-header">
-				<div class="bnrkt-header__brand">
-					<span class="bnrkt-header__mark" aria-hidden="true"></span>
-					<div class="bnrkt-header__titles">
-						<h1 class="bnrkt-header__title"><?php esc_html_e( 'Templates Rocket Buy Now', 'templates-rocket-buy-now' ); ?></h1>
-						<p class="bnrkt-header__subtitle"><?php esc_html_e( 'by Templates Rocket', 'templates-rocket-buy-now' ); ?></p>
-					</div>
+			<form method="post" action="options.php">
+				<?php settings_fields( self::GROUP ); ?>
+
+				<table class="form-table" role="presentation">
+					<tbody>
+
+						<tr>
+							<th scope="row"><?php esc_html_e( 'Enable Buy Now button', 'templates-rocket-buy-now' ); ?></th>
+							<td>
+								<label for="bnrkt-enabled">
+									<input type="checkbox" id="bnrkt-enabled" name="<?php echo esc_attr( $option ); ?>[enabled]" value="yes" <?php checked( $enabled ); ?> />
+									<?php esc_html_e( 'Show the Buy Now button on single product pages.', 'templates-rocket-buy-now' ); ?>
+								</label>
+							</td>
+						</tr>
+
+						<tr>
+							<th scope="row"><label for="bnrkt-button-text"><?php esc_html_e( 'Button text', 'templates-rocket-buy-now' ); ?></label></th>
+							<td>
+								<input type="text" id="bnrkt-button-text" class="regular-text" name="<?php echo esc_attr( $option ); ?>[button_text]" value="<?php echo esc_attr( $button_text ); ?>" placeholder="<?php esc_attr_e( 'Buy Now', 'templates-rocket-buy-now' ); ?>" />
+								<p class="description"><?php esc_html_e( 'The label shown on the button.', 'templates-rocket-buy-now' ); ?></p>
+							</td>
+						</tr>
+
+						<tr>
+							<th scope="row"><?php esc_html_e( 'Button position', 'templates-rocket-buy-now' ); ?></th>
+							<td>
+								<fieldset>
+									<legend class="screen-reader-text"><span><?php esc_html_e( 'Button position', 'templates-rocket-buy-now' ); ?></span></legend>
+									<label>
+										<input type="radio" name="<?php echo esc_attr( $option ); ?>[position]" value="before" <?php checked( 'before', $position ); ?> />
+										<?php esc_html_e( 'Before Add to Cart', 'templates-rocket-buy-now' ); ?>
+									</label><br />
+									<label>
+										<input type="radio" name="<?php echo esc_attr( $option ); ?>[position]" value="after" <?php checked( 'after', $position ); ?> />
+										<?php esc_html_e( 'After Add to Cart', 'templates-rocket-buy-now' ); ?>
+									</label>
+									<p class="description"><?php esc_html_e( 'Place the button before or after the Add to Cart button.', 'templates-rocket-buy-now' ); ?></p>
+								</fieldset>
+							</td>
+						</tr>
+
+						<tr>
+							<th scope="row"><?php esc_html_e( 'Buy Now only (hide Add to Cart)', 'templates-rocket-buy-now' ); ?></th>
+							<td>
+								<label for="bnrkt-hide-add-to-cart">
+									<input type="checkbox" id="bnrkt-hide-add-to-cart" name="<?php echo esc_attr( $option ); ?>[hide_add_to_cart]" value="yes" <?php checked( $hide_add ); ?> />
+									<?php esc_html_e( 'Hide the Add to Cart button on product pages where Buy Now appears, so Buy Now is the only action. Off by default — both buttons show side by side.', 'templates-rocket-buy-now' ); ?>
+								</label>
+							</td>
+						</tr>
+
+						<tr>
+							<th scope="row"><?php esc_html_e( 'Button style', 'templates-rocket-buy-now' ); ?></th>
+							<td>
+								<fieldset>
+									<legend class="screen-reader-text"><span><?php esc_html_e( 'Button style', 'templates-rocket-buy-now' ); ?></span></legend>
+									<label>
+										<input type="radio" name="<?php echo esc_attr( $option ); ?>[style]" value="theme" <?php checked( 'theme', $style ); ?> />
+										<?php esc_html_e( 'Theme default', 'templates-rocket-buy-now' ); ?>
+									</label><br />
+									<label>
+										<input type="radio" name="<?php echo esc_attr( $option ); ?>[style]" value="custom" <?php checked( 'custom', $style ); ?> />
+										<?php esc_html_e( 'Custom colours', 'templates-rocket-buy-now' ); ?>
+									</label>
+									<p class="description"><?php esc_html_e( 'Match your theme\'s buttons, or pick your own colours.', 'templates-rocket-buy-now' ); ?></p>
+								</fieldset>
+							</td>
+						</tr>
+
+						<tr id="bnrkt-color-fields" <?php echo 'custom' === $style ? '' : 'style="display:none;"'; ?>>
+							<th scope="row"><?php esc_html_e( 'Button colours', 'templates-rocket-buy-now' ); ?></th>
+							<td>
+								<fieldset>
+									<legend class="screen-reader-text"><span><?php esc_html_e( 'Button colours', 'templates-rocket-buy-now' ); ?></span></legend>
+									<label for="bnrkt-bg-color">
+										<input type="color" id="bnrkt-bg-color" name="<?php echo esc_attr( $option ); ?>[bg_color]" value="<?php echo esc_attr( $bg_color ); ?>" />
+										<?php esc_html_e( 'Background', 'templates-rocket-buy-now' ); ?>
+									</label>
+									&nbsp;&nbsp;
+									<label for="bnrkt-text-color">
+										<input type="color" id="bnrkt-text-color" name="<?php echo esc_attr( $option ); ?>[text_color]" value="<?php echo esc_attr( $text_color ); ?>" />
+										<?php esc_html_e( 'Text', 'templates-rocket-buy-now' ); ?>
+									</label>
+									<p class="description"><?php esc_html_e( 'Background and text colour of the Buy Now button.', 'templates-rocket-buy-now' ); ?></p>
+								</fieldset>
+							</td>
+						</tr>
+
+						<tr>
+							<th scope="row"><?php esc_html_e( 'Empty cart before direct purchase', 'templates-rocket-buy-now' ); ?></th>
+							<td>
+								<label for="bnrkt-empty-cart">
+									<input type="checkbox" id="bnrkt-empty-cart" name="<?php echo esc_attr( $option ); ?>[empty_cart]" value="yes" <?php checked( $empty_cart ); ?> />
+									<?php esc_html_e( 'When on, Buy Now sends only the selected product to checkout and removes any other items from the cart.', 'templates-rocket-buy-now' ); ?>
+								</label>
+							</td>
+						</tr>
+
+					</tbody>
+				</table>
+
+				<?php
+				/**
+				 * Fires after the core settings fields, inside the form.
+				 *
+				 * Lets the Pro add-on append its own fields to the same form
+				 * (they are saved through the shared sanitiser).
+				 *
+				 * @since 1.0.0
+				 */
+				do_action( 'bnrkt_settings_after_fields' );
+				?>
+
+				<?php submit_button(); ?>
+			</form>
+
+			<?php if ( ! bnrkt_is_pro() ) : ?>
+				<div class="card bnrkt-pro-card">
+					<h2 class="title"><?php esc_html_e( 'Templates Rocket Buy Now Pro', 'templates-rocket-buy-now' ); ?></h2>
+					<p><?php esc_html_e( 'A separate add-on with extra features:', 'templates-rocket-buy-now' ); ?></p>
+					<ul>
+						<li><?php esc_html_e( 'Per-product button text & colours', 'templates-rocket-buy-now' ); ?></li>
+						<li><?php esc_html_e( 'Buy Now on shop & category pages', 'templates-rocket-buy-now' ); ?></li>
+						<li><?php esc_html_e( 'Catalog-wide direct checkout', 'templates-rocket-buy-now' ); ?></li>
+					</ul>
+					<p>
+						<a class="button button-secondary" href="<?php echo esc_url( 'https://templatesrocket.com/buy-now-rocket' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Learn more', 'templates-rocket-buy-now' ); ?></a>
+					</p>
 				</div>
-				<span class="bnrkt-header__version">
-					<?php
-					/* translators: %s: plugin version number. */
-					printf( esc_html__( 'Version %s', 'templates-rocket-buy-now' ), esc_html( BNRKT_VERSION ) );
-					?>
-				</span>
-			</div>
+			<?php endif; ?>
 
-			<div class="bnrkt-layout">
-
-				<div class="bnrkt-main">
-					<form method="post" action="options.php" class="bnrkt-card">
-						<?php settings_fields( self::GROUP ); ?>
-
-						<div class="bnrkt-field bnrkt-field--toggle">
-							<div class="bnrkt-field__text">
-								<label class="bnrkt-field__label" for="bnrkt-enabled"><?php esc_html_e( 'Enable Buy Now button', 'templates-rocket-buy-now' ); ?></label>
-								<p class="bnrkt-field__desc"><?php esc_html_e( 'Show the Buy Now button on single product pages.', 'templates-rocket-buy-now' ); ?></p>
-							</div>
-							<label class="bnrkt-switch">
-								<input type="checkbox" id="bnrkt-enabled" name="<?php echo esc_attr( BNRKT_OPTION_KEY ); ?>[enabled]" value="yes" <?php checked( $enabled ); ?> />
-								<span class="bnrkt-switch__track" aria-hidden="true"></span>
-							</label>
-						</div>
-
-						<div class="bnrkt-field">
-							<div class="bnrkt-field__text">
-								<label class="bnrkt-field__label" for="bnrkt-button-text"><?php esc_html_e( 'Button text', 'templates-rocket-buy-now' ); ?></label>
-								<p class="bnrkt-field__desc"><?php esc_html_e( 'The label shown on the button.', 'templates-rocket-buy-now' ); ?></p>
-							</div>
-							<input type="text" id="bnrkt-button-text" class="regular-text" name="<?php echo esc_attr( BNRKT_OPTION_KEY ); ?>[button_text]" value="<?php echo esc_attr( $button_text ); ?>" placeholder="<?php esc_attr_e( 'Buy Now', 'templates-rocket-buy-now' ); ?>" />
-						</div>
-
-						<div class="bnrkt-field">
-							<div class="bnrkt-field__text">
-								<span class="bnrkt-field__label"><?php esc_html_e( 'Button position', 'templates-rocket-buy-now' ); ?></span>
-								<p class="bnrkt-field__desc"><?php esc_html_e( 'Place the button before or after the Add to Cart button.', 'templates-rocket-buy-now' ); ?></p>
-							</div>
-							<div class="bnrkt-segmented" role="radiogroup" aria-label="<?php esc_attr_e( 'Button position', 'templates-rocket-buy-now' ); ?>">
-								<label class="bnrkt-segmented__option">
-									<input type="radio" name="<?php echo esc_attr( BNRKT_OPTION_KEY ); ?>[position]" value="before" <?php checked( 'before', $position ); ?> />
-									<span><?php esc_html_e( 'Before Add to Cart', 'templates-rocket-buy-now' ); ?></span>
-								</label>
-								<label class="bnrkt-segmented__option">
-									<input type="radio" name="<?php echo esc_attr( BNRKT_OPTION_KEY ); ?>[position]" value="after" <?php checked( 'after', $position ); ?> />
-									<span><?php esc_html_e( 'After Add to Cart', 'templates-rocket-buy-now' ); ?></span>
-								</label>
-							</div>
-						</div>
-
-						<div class="bnrkt-field bnrkt-field--toggle">
-							<div class="bnrkt-field__text">
-								<label class="bnrkt-field__label" for="bnrkt-hide-add-to-cart"><?php esc_html_e( 'Buy Now only (hide Add to Cart)', 'templates-rocket-buy-now' ); ?></label>
-								<p class="bnrkt-field__desc"><?php esc_html_e( 'Hide the Add to Cart button on product pages where Buy Now appears, so Buy Now is the only action. Off by default — both buttons show side by side.', 'templates-rocket-buy-now' ); ?></p>
-							</div>
-							<label class="bnrkt-switch">
-								<input type="checkbox" id="bnrkt-hide-add-to-cart" name="<?php echo esc_attr( BNRKT_OPTION_KEY ); ?>[hide_add_to_cart]" value="yes" <?php checked( $hide_add ); ?> />
-								<span class="bnrkt-switch__track" aria-hidden="true"></span>
-							</label>
-						</div>
-
-						<div class="bnrkt-field">
-							<div class="bnrkt-field__text">
-								<span class="bnrkt-field__label"><?php esc_html_e( 'Button style', 'templates-rocket-buy-now' ); ?></span>
-								<p class="bnrkt-field__desc"><?php esc_html_e( 'Match your theme\'s buttons, or pick your own colours.', 'templates-rocket-buy-now' ); ?></p>
-							</div>
-							<div class="bnrkt-segmented" role="radiogroup" aria-label="<?php esc_attr_e( 'Button style', 'templates-rocket-buy-now' ); ?>">
-								<label class="bnrkt-segmented__option">
-									<input type="radio" name="<?php echo esc_attr( BNRKT_OPTION_KEY ); ?>[style]" value="theme" <?php checked( 'theme', $style ); ?> />
-									<span><?php esc_html_e( 'Theme default', 'templates-rocket-buy-now' ); ?></span>
-								</label>
-								<label class="bnrkt-segmented__option">
-									<input type="radio" name="<?php echo esc_attr( BNRKT_OPTION_KEY ); ?>[style]" value="custom" <?php checked( 'custom', $style ); ?> />
-									<span><?php esc_html_e( 'Custom colours', 'templates-rocket-buy-now' ); ?></span>
-								</label>
-							</div>
-						</div>
-
-						<div class="bnrkt-field" id="bnrkt-color-fields" <?php echo 'custom' === $style ? '' : 'style="display:none;"'; ?>>
-							<div class="bnrkt-field__text">
-								<span class="bnrkt-field__label"><?php esc_html_e( 'Button colours', 'templates-rocket-buy-now' ); ?></span>
-								<p class="bnrkt-field__desc"><?php esc_html_e( 'Background and text colour of the Buy Now button.', 'templates-rocket-buy-now' ); ?></p>
-							</div>
-							<div class="bnrkt-colors">
-								<label class="bnrkt-colors__item">
-									<input type="color" name="<?php echo esc_attr( BNRKT_OPTION_KEY ); ?>[bg_color]" value="<?php echo esc_attr( $bg_color ); ?>" />
-									<span><?php esc_html_e( 'Background', 'templates-rocket-buy-now' ); ?></span>
-								</label>
-								<label class="bnrkt-colors__item">
-									<input type="color" name="<?php echo esc_attr( BNRKT_OPTION_KEY ); ?>[text_color]" value="<?php echo esc_attr( $text_color ); ?>" />
-									<span><?php esc_html_e( 'Text', 'templates-rocket-buy-now' ); ?></span>
-								</label>
-							</div>
-						</div>
-
-						<div class="bnrkt-field bnrkt-field--toggle">
-							<div class="bnrkt-field__text">
-								<label class="bnrkt-field__label" for="bnrkt-empty-cart"><?php esc_html_e( 'Empty cart before direct purchase', 'templates-rocket-buy-now' ); ?></label>
-								<p class="bnrkt-field__desc"><?php esc_html_e( 'When on, Buy Now sends only the selected product to checkout and removes any other items from the cart.', 'templates-rocket-buy-now' ); ?></p>
-							</div>
-							<label class="bnrkt-switch">
-								<input type="checkbox" id="bnrkt-empty-cart" name="<?php echo esc_attr( BNRKT_OPTION_KEY ); ?>[empty_cart]" value="yes" <?php checked( $empty_cart ); ?> />
-								<span class="bnrkt-switch__track" aria-hidden="true"></span>
-							</label>
-						</div>
-
-						<?php
-						/**
-						 * Fires after the core settings fields, inside the form.
-						 *
-						 * Lets the Pro add-on append its own fields to the same form
-						 * (they are saved through the shared sanitiser).
-						 *
-						 * @since 1.0.0
-						 */
-						do_action( 'bnrkt_settings_after_fields' );
-						?>
-
-						<div class="bnrkt-actions">
-							<?php submit_button( __( 'Save changes', 'templates-rocket-buy-now' ), 'primary bnrkt-button-primary', 'submit', false ); ?>
-						</div>
-					</form>
-				</div>
-
-				<div class="bnrkt-sidebar">
-					<?php if ( ! bnrkt_is_pro() ) : ?>
-						<div class="bnrkt-card bnrkt-promo">
-							<h2 class="bnrkt-promo__title"><?php esc_html_e( 'Templates Rocket Buy Now Pro', 'templates-rocket-buy-now' ); ?></h2>
-							<p class="bnrkt-promo__lead"><?php esc_html_e( 'A separate add-on with extra features:', 'templates-rocket-buy-now' ); ?></p>
-							<ul class="bnrkt-promo__list">
-								<li><?php esc_html_e( 'Per-product button text & colours', 'templates-rocket-buy-now' ); ?></li>
-								<li><?php esc_html_e( 'Buy Now on shop & category pages', 'templates-rocket-buy-now' ); ?></li>
-								<li><?php esc_html_e( 'Catalog-wide direct checkout', 'templates-rocket-buy-now' ); ?></li>
-							</ul>
-							<a class="bnrkt-promo__cta" href="<?php echo esc_url( 'https://templatesrocket.com/buy-now-rocket' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Learn more', 'templates-rocket-buy-now' ); ?></a>
-						</div>
-					<?php endif; ?>
-
-					<?php
-					/**
-					 * Fires in the settings sidebar.
-					 *
-					 * @since 1.0.0
-					 */
-					do_action( 'bnrkt_settings_sidebar' );
-					?>
-				</div>
-
-			</div>
+			<?php
+			/**
+			 * Fires after the settings form, where the Pro add-on can inject its
+			 * own panels (for example a licence card).
+			 *
+			 * @since 1.0.0
+			 */
+			do_action( 'bnrkt_settings_sidebar' );
+			?>
 		</div>
 		<?php
 	}
