@@ -4,7 +4,7 @@ Tags: buy now button, direct checkout, skip cart, add to cart redirect, quick bu
 Requires at least: 6.5
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.2.1
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -105,6 +105,10 @@ No. Templates Rocket Buy Now stores only its own settings and makes no external 
 2. The Templates Rocket Buy Now settings screen under the WooCommerce menu.
 
 == Changelog ==
+
+= 1.3.0 =
+* Redesigned the in-plugin overview of Buy Now Pro features for clarity.
+
 
 = 1.2.1 =
 * Settings screen rebuilt with native WordPress styling, so it matches your admin colour scheme and stays consistent with WordPress. No changes to options or behaviour.

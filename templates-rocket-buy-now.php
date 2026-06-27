@@ -11,7 +11,7 @@
  * Plugin Name:          Templates Rocket Buy Now for WooCommerce
  * Plugin URI:           https://templatesrocket.com/buy-now-rocket
  * Description:          Adds a Buy Now button to WooCommerce products that skips the cart and sends customers straight to checkout. Less friction, fewer abandoned carts.
- * Version:              1.2.1
+ * Version:              1.3.0
  * Requires at least:    6.5
  * Requires PHP:         7.4
  * Author:               Templates Rocket

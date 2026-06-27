@@ -309,17 +309,29 @@ class BNRKT_Admin {
 			</form>
 
 			<?php if ( ! bnrkt_is_pro() ) : ?>
-				<div class="card bnrkt-pro-card">
-					<h2 class="title"><?php esc_html_e( 'Templates Rocket Buy Now Pro', 'templates-rocket-buy-now' ); ?></h2>
-					<p><?php esc_html_e( 'A separate add-on with extra features:', 'templates-rocket-buy-now' ); ?></p>
-					<ul>
-						<li><?php esc_html_e( 'Per-product button text & colours', 'templates-rocket-buy-now' ); ?></li>
-						<li><?php esc_html_e( 'Buy Now on shop & category pages', 'templates-rocket-buy-now' ); ?></li>
-						<li><?php esc_html_e( 'Catalog-wide direct checkout', 'templates-rocket-buy-now' ); ?></li>
+				<div class="card bnrkt-pro-card" style="border:1px solid #c3c4c7;max-width:none">
+					<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid #f0f0f1;padding-bottom:12px;margin-bottom:14px">
+						<h2 class="title" style="margin:0;display:flex;align-items:center;gap:6px"><span class="dashicons dashicons-star-filled" style="color:#2271b1"></span> <?php esc_html_e( 'Templates Rocket Buy Now Pro', 'templates-rocket-buy-now' ); ?></h2>
+						<a class="button button-primary" href="<?php echo esc_url( 'https://templatesrocket.com/buy-now-rocket' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'See Buy Now Pro', 'templates-rocket-buy-now' ); ?> &rarr;</a>
+					</div>
+					<p class="description" style="margin:0 0 12px;font-size:13px"><?php esc_html_e( 'Sell faster across your whole store. These features are part of Buy Now Pro:', 'templates-rocket-buy-now' ); ?></p>
+					<ul style="margin:0;padding:0;list-style:none">
+					<?php
+					$bnrkt_pro_features = array(
+						array( 'dashicons-store',            __( 'Buy Now on shop & category pages', 'templates-rocket-buy-now' ), __( 'Put the Buy Now button across your whole catalog, not just product pages.', 'templates-rocket-buy-now' ) ),
+						array( 'dashicons-admin-appearance', __( 'Per-product button text & colours', 'templates-rocket-buy-now' ), __( 'Tailor the button label and colours for each individual product.', 'templates-rocket-buy-now' ) ),
+						array( 'dashicons-cart',             __( 'Catalog-wide direct checkout', 'templates-rocket-buy-now' ),     __( 'Skip the cart for every add-to-cart across the entire store.', 'templates-rocket-buy-now' ) ),
+					);
+					foreach ( $bnrkt_pro_features as $bnrkt_f ) {
+						echo '<li style="display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid #f6f7f7">';
+						echo '<span class="dashicons ' . esc_attr( $bnrkt_f[0] ) . '" style="color:#2271b1;flex:none;margin-top:1px"></span>';
+						echo '<div style="flex:1"><strong>' . esc_html( $bnrkt_f[1] ) . '</strong> <span style="background:#2271b1;color:#fff;border-radius:3px;padding:1px 7px;font-size:10px;font-weight:700;letter-spacing:.03em;vertical-align:1px">PRO</span><br><span class="description" style="font-size:12px">' . esc_html( $bnrkt_f[2] ) . '</span></div>';
+						echo '<span class="dashicons dashicons-lock" style="color:#c3c4c7;flex:none;margin-top:1px"></span>';
+						echo '</li>';
+					}
+					?>
 					</ul>
-					<p>
-						<a class="button button-secondary" href="<?php echo esc_url( 'https://templatesrocket.com/buy-now-rocket' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Learn more', 'templates-rocket-buy-now' ); ?></a>
-					</p>
+					<p style="margin:13px 0 0;color:#646970;font-size:12px"><?php esc_html_e( 'Auto-updates and premium support included.', 'templates-rocket-buy-now' ); ?></p>
 				</div>
 			<?php endif; ?>
 
