@@ -11,7 +11,7 @@
  * Plugin Name:          Templates Rocket Buy Now for WooCommerce
  * Plugin URI:           https://templatesrocket.com/buy-now-rocket
  * Description:          Adds a Buy Now button to WooCommerce products that skips the cart and sends customers straight to checkout. Less friction, fewer abandoned carts.
- * Version:              1.3.0
+ * Version:              1.3.1
  * Requires at least:    6.5
  * Requires PHP:         7.4
  * Author:               Templates Rocket
@@ -150,3 +150,26 @@ function bnrkt_notice_missing_woocommerce() {
 		esc_html__( 'Templates Rocket Buy Now requires WooCommerce to be installed and active.', 'templates-rocket-buy-now' )
 	);
 }
+
+
+/* ── In-plugin review prompt: after 14 days, on this plugin's own pages, dismissible ── */
+add_action( 'admin_init', function () {
+	if ( false === get_option( 'bnrkt_installed_at' ) ) { add_option( 'bnrkt_installed_at', time() ); }
+	if ( isset( $_GET['bnrkt_review'], $_GET['_wpnonce'] ) && 'dismiss' === $_GET['bnrkt_review']
+		&& current_user_can( 'manage_woocommerce' )
+		&& wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'bnrkt_review' ) ) {
+		update_option( 'bnrkt_review_dismissed', 1 );
+		wp_safe_redirect( remove_query_arg( array( 'bnrkt_review', '_wpnonce' ) ) );
+		exit;
+	}
+} );
+add_action( 'admin_notices', function () {
+	if ( ! current_user_can( 'manage_woocommerce' ) ) { return; }
+	$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
+	if ( 'templates-rocket-buy-now' !== $page ) { return; }
+	$since = (int) get_option( 'bnrkt_installed_at' );
+	if ( ! $since || ( time() - $since ) < 14 * DAY_IN_SECONDS || get_option( 'bnrkt_review_dismissed' ) ) { return; }
+	$reviews = 'https://wordpress.org/support/plugin/templates-rocket-buy-now/reviews/#new-post';
+	$dismiss = wp_nonce_url( add_query_arg( 'bnrkt_review', 'dismiss' ), 'bnrkt_review' );
+	echo '<div class="notice notice-info"><p><strong>' . esc_html__( 'Enjoying Templates Rocket Buy Now?', 'templates-rocket-buy-now' ) . '</strong> ' . esc_html__( 'A quick review on WordPress.org really helps us keep building it.', 'templates-rocket-buy-now' ) . ' <a class="button button-primary" style="margin-left:6px" href="' . esc_url( $reviews ) . '" target="_blank" rel="noopener">' . esc_html__( 'Leave a review', 'templates-rocket-buy-now' ) . '</a> <a href="' . esc_url( $dismiss ) . '" style="margin-left:6px">' . esc_html__( 'No thanks', 'templates-rocket-buy-now' ) . '</a></p></div>';
+} );
